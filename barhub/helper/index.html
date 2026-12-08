@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BarHub Helper — 백그라운드 확장 헬퍼 안내 | OVJECT</title>
+  <meta name="description" content="Mac App Store용 BarHub 본체 앱에 메뉴바 서랍 정리 및 macOS 전체 부드러운 스크롤 기능을 연결하는 공식 백그라운드 헬퍼 안내입니다.">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../page.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../../" aria-label="OVJECT 홈페이지">OVJECT<sup>™</sup></a>
+    <span class="index-label">BARHUB / COMPANION HELPER</span>
+    <nav class="header-nav" aria-label="BarHub 메뉴">
+      <a href="../">BarHub 소개</a>
+      <a href="../support/">지원 · 문의</a>
+      <a href="../privacy/">개인정보 처리방침</a>
+    </nav>
+  </header>
+
+  <main id="main" class="doc-main">
+    <div class="doc-shell">
+      <section class="doc-hero" aria-labelledby="helper-title">
+        <p class="eyebrow"><span class="status-dot warn" aria-hidden="true"></span> OPTIONAL COMPANION HELPER · MACOS 14+</p>
+        <div class="doc-title-row">
+          <img class="app-icon-img" src="../assets/icon-128.png" width="56" height="56" alt="BarHub 앱 아이콘">
+          <h1 id="helper-title">BarHub Helper</h1>
+        </div>
+        <p class="lead">
+          Mac App Store에서 설치한 <strong>BarHub</strong> 본체 앱에 <strong>상단 메뉴바 아이콘 서랍 정리</strong> 및 <strong>macOS 전체 앱 부드러운 스크롤</strong> 기능을 연결하는 백그라운드 전용 보조 헬퍼 패키지입니다.
+        </p>
+
+        <div class="cta-row">
+          <button class="button" type="button" disabled aria-disabled="true">
+            BarHub-Helper.pkg (공증 준비 중)
+          </button>
+          <span class="status-badge warn"><span class="status-dot warn" aria-hidden="true"></span> v0.1.0 · Apple Silicon · 공증 후 공개 예정</span>
+        </div>
+      </section>
+
+      <div class="callout warn">
+        <h3>현재 배포 상태 안내</h3>
+        <p><code>BarHub-Helper.pkg</code>는 Apple Developer ID 서명 및 공증(Notarization) 절차를 마친 뒤 이 페이지에서 바로 내려받을 수 있도록 활성화될 예정입니다. 설치 파일은 Mac App Store용 <strong>BarHub</strong> 본체 앱이 설치되어 있을 때만 동작합니다.</p>
+      </div>
+
+      <section class="doc-section" aria-labelledby="architecture-heading">
+        <h2 id="architecture-heading">동작 구조 및 특징</h2>
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th scope="row">설치 패키지</th>
+              <td><code>BarHub-Helper.pkg</code> (비재배치 표준 macOS 설치 패키지)</td>
+            </tr>
+            <tr>
+              <th scope="row">설치 위치</th>
+              <td><code>/Library/Application Support/BarHub/BarHub Core.app</code> 및 LaunchAgent(<code>dev.barhub.engine</code>)</td>
+            </tr>
+            <tr>
+              <th scope="row">응용 프로그램 폴더</th>
+              <td><strong>/Applications</strong> 폴더에는 별도 앱 아이콘이나 런처가 추가되지 않습니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">본체 앱 연동 조건</th>
+              <td><strong>BarHub.app</strong> (<code>dev.barhub.app</code>)이 설치되어 있지 않으면 메뉴바 항목, 이벤트 탭, UI 없이 완전 대기(Dormant) 상태를 유지합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">UI 제어</th>
+              <td>헬퍼를 설치한 뒤에도 모든 설정과 메뉴바 서랍 관리는 기존 <strong>BarHub</strong> 창과 팝오버 안에서 통합 조작합니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc-section" aria-labelledby="install-heading">
+        <h2 id="install-heading">설치 및 권한 허용 순서</h2>
+        <div class="step-grid">
+          <article class="step-card">
+            <h3>1. Mac App Store에서 BarHub 본체 설치</h3>
+            <p>먼저 Mac App Store 버전의 <strong>BarHub</strong>(<code>/Applications/BarHub.app</code>)를 설치하고 실행해 주세요.</p>
+          </article>
+          <article class="step-card">
+            <h3>2. BarHub-Helper.pkg 실행</h3>
+            <p>추후 공개되는 공증된 <code>BarHub-Helper.pkg</code>를 더블클릭해 표준 macOS 설치 마법사를 완료합니다.</p>
+          </article>
+          <article class="step-card">
+            <h3>3. 손쉬운 사용(Accessibility) 권한 허용</h3>
+            <p>권한 안내가 나타나면 <strong>시스템 설정 &gt; 개인정보 보호 및 보안 &gt; 손쉬운 사용</strong>에서 <strong>BarHub Core</strong> 스위치를 켜 주세요. 메뉴바 아이콘 미리보기를 사용할 경우 <strong>화면 및 시스템 오디오 녹음</strong> 권한이 추가로 안내될 수 있습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section" aria-labelledby="uninstall-heading">
+        <h2 id="uninstall-heading">완전 제거 방법</h2>
+        <p>백그라운드 헬퍼와 LaunchAgent 등록을 깨끗이 삭제하려면 터미널에서 아래 내장 제거 스크립트를 실행하세요.</p>
+        <div class="code-box">
+          <code id="uninstall-cmd">sudo "/Library/Application Support/BarHub/uninstall-helper.sh"</code>
+          <button class="copy-btn" type="button" id="copy-uninstall-btn">명령어 복사</button>
+        </div>
+        <p class="caption-note" id="copy-status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="wordmark" href="../../">OVJECT<sup>™</sup></a>
+    <span>© 2026 OVJECT · BarHub™</span>
+    <a href="../">BarHub 소개</a>
+    <a href="../support/">지원 · 문의</a>
+    <a href="../privacy/">개인정보 처리방침</a>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('copy-uninstall-btn');
+      const cmd = document.getElementById('uninstall-cmd');
+      const status = document.getElementById('copy-status');
+      if (!btn || !cmd) return;
+
+      btn.addEventListener('click', async () => {
+        const text = cmd.textContent.trim();
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch (_) {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch (_) {
+            copied = false;
+          }
+          document.body.removeChild(area);
+        }
+        if (copied) {
+          btn.dataset.copied = 'true';
+          btn.textContent = '복사됨 ✓';
+          status.textContent = '제거 명령어를 클립보드에 복사했습니다.';
+          setTimeout(() => {
+            btn.dataset.copied = 'false';
+            btn.textContent = '명령어 복사';
+          }, 2500);
+        } else {
+          status.textContent = '자동 복사에 실패했습니다. 위 명령어를 직접 선택해 복사해 주세요.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
