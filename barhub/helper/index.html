@@ -25,7 +25,7 @@
   <main id="main" class="doc-main">
     <div class="doc-shell">
       <section class="doc-hero" aria-labelledby="helper-title">
-        <p class="eyebrow"><span class="status-dot warn" aria-hidden="true"></span> OPTIONAL COMPANION HELPER · MACOS 14+</p>
+        <p class="eyebrow"><span class="status-dot ok" aria-hidden="true"></span> OPTIONAL COMPANION HELPER · MACOS 14+</p>
         <div class="doc-title-row">
           <img class="app-icon-img" src="../assets/icon-128.png" width="56" height="56" alt="BarHub 앱 아이콘">
           <h1 id="helper-title">BarHub Helper</h1>
@@ -35,16 +35,17 @@
         </p>
 
         <div class="cta-row">
-          <button class="button" type="button" disabled aria-disabled="true">
-            BarHub-Helper.pkg (공증 준비 중)
-          </button>
-          <span class="status-badge warn"><span class="status-dot warn" aria-hidden="true"></span> v0.1.0 · Apple Silicon · 공증 후 공개 예정</span>
+          <a class="button" href="BarHub-Helper.pkg" download="BarHub-Helper.pkg">
+            BarHub-Helper.pkg 다운로드 <span aria-hidden="true">↓</span>
+          </a>
+          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.0 · Apple Silicon · Apple 공증 완료</span>
         </div>
       </section>
 
-      <div class="callout warn">
-        <h3>현재 배포 상태 안내</h3>
-        <p><code>BarHub-Helper.pkg</code>는 Apple Developer ID 서명 및 공증(Notarization) 절차를 마친 뒤 이 페이지에서 바로 내려받을 수 있도록 활성화될 예정입니다. 설치 파일은 Mac App Store용 <strong>BarHub</strong> 본체 앱이 설치되어 있을 때만 동작합니다.</p>
+      <div class="callout ok">
+        <h3>Apple 공증 및 무결성 검증 완료</h3>
+        <p><code>BarHub-Helper.pkg</code>는 Apple Developer ID(<code>QWZT723953</code>) 정식 서명과 Apple Notary Service 공증 및 티켓 스테이플링(<code>Notarized Developer ID</code>)이 완료되어 macOS Gatekeeper에서 바로 실행됩니다. 설치 파일은 Mac App Store용 <strong>BarHub</strong> 본체 앱이 설치되어 있을 때만 동작합니다.</p>
+        <p style="margin-top:10px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>f18f86441fd4dfe893a44eccd8fd4121ab656a3f50758a699423998edcc32884</code></p>
       </div>
 
       <section class="doc-section" aria-labelledby="architecture-heading">
@@ -84,7 +85,7 @@
           </article>
           <article class="step-card">
             <h3>2. BarHub-Helper.pkg 실행</h3>
-            <p>추후 공개되는 공증된 <code>BarHub-Helper.pkg</code>를 더블클릭해 표준 macOS 설치 마법사를 완료합니다.</p>
+            <p>위에서 내려받은 공증된 <code>BarHub-Helper.pkg</code>를 더블클릭해 표준 macOS 설치 마법사를 완료합니다.</p>
           </article>
           <article class="step-card">
             <h3>3. 손쉬운 사용(Accessibility) 권한 허용</h3>
