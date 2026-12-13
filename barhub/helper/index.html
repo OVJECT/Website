@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>BarHub Helper — 백그라운드 확장 헬퍼 안내 | OVJECT</title>
-  <meta name="description" content="Mac App Store용 BarHub 본체 앱에 메뉴바 서랍 정리 및 macOS 전체 부드러운 스크롤 기능을 연결하는 공식 백그라운드 헬퍼 안내입니다.">
+  <meta name="description" content="Mac App Store용 BarHub 본체 앱에 메뉴바 서랍 정리 및 macOS 전체 부드러운 스크롤 기능을 연결하는 공식 공증 백그라운드 헬퍼(v0.1.5) 안내입니다.">
+  <link rel="canonical" href="https://ovject.com/barhub/helper/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="BarHub Helper — 메뉴바 서랍 · macOS 전체 부드러운 스크롤 확장">
+  <meta property="og:description" content="Mac App Store용 BarHub 본체에 메뉴바 아이콘 정리(서랍/완전 숨김)와 macOS 전체 앱 부드러운 스크롤을 더하는 공증 완료 보조 헬퍼 패키지(v0.1.5).">
+  <meta property="og:url" content="https://ovject.com/barhub/helper/">
+  <meta property="og:image" content="https://ovject.com/barhub/assets/og-barhub.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/icon-128.png" type="image/png">
   <link rel="stylesheet" href="../page.css">
 </head>
@@ -17,6 +25,7 @@
     <span class="index-label">BARHUB / COMPANION HELPER</span>
     <nav class="header-nav" aria-label="BarHub 메뉴">
       <a href="../">BarHub 소개</a>
+      <a href="#en-guide">English Guide</a>
       <a href="../support/">지원 · 문의</a>
       <a href="../privacy/">개인정보 처리방침</a>
     </nav>
@@ -38,15 +47,29 @@
           <a class="button" href="BarHub-Helper.pkg" download="BarHub-Helper.pkg">
             BarHub-Helper.pkg 다운로드 <span aria-hidden="true">↓</span>
           </a>
-          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.4 · Apple Silicon · Apple 공증 완료</span>
+          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.5 · Apple Silicon · Apple 공증 완료</span>
         </div>
       </section>
 
       <div class="callout ok">
         <h3>Apple 공증 및 무결성 검증 완료</h3>
         <p><code>BarHub-Helper.pkg</code>는 Apple Developer ID(<code>QWZT723953</code>) 정식 서명과 Apple Notary Service 공증 및 티켓 스테이플링(<code>Notarized Developer ID</code>)이 완료되어 macOS Gatekeeper에서 바로 실행됩니다. 설치 파일은 Mac App Store용 <strong>BarHub</strong> 본체 앱이 설치되어 있을 때만 동작합니다.</p>
-        <p style="margin-top:10px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>2854ca0d7d81f0a19c74af7080cbb7a7aaeaea15846a14e5872720404465948e</code></p>
+        <p style="margin-top:10px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>05a78758b375ca4c8d6c5252c2a3143b8e496f44a84daed3fc396e41c6700faf</code></p>
+        <div class="code-box">
+          <code id="sha-cmd">shasum -a 256 ~/Downloads/BarHub-Helper.pkg</code>
+          <button class="copy-btn" type="button" id="copy-sha-btn">해시 검사 복사</button>
+        </div>
+        <p class="caption-note" id="sha-status" aria-live="polite"></p>
       </div>
+
+      <section class="doc-section" aria-labelledby="changelog-heading">
+        <h2 id="changelog-heading">v0.1.5 주요 변경 사항</h2>
+        <ul>
+          <li><strong>스크롤 중 클릭 위치 어긋남 해소:</strong> 마우스 클릭이나 커서가 다른 앱·Safari 창으로 이동하면 macOS 전체 부드러운 스크롤 관성을 즉시 중단하도록 개선했습니다.</li>
+          <li><strong>백그라운드 부하 절감:</strong> 실행 중 앱 식별자 캐시(<code>RunningAppIdentityCache</code>)를 도입해 주기적 시스템 조회로 인한 CPU 사용량을 줄였습니다.</li>
+          <li><strong>안정성 및 다국어 보강:</strong> 설치 경로·권한 검증과 업데이트 확인 및 10개 언어 지원을 더욱 견고하게 다듬었습니다.</li>
+        </ul>
+      </section>
 
       <section class="doc-section" aria-labelledby="architecture-heading">
         <h2 id="architecture-heading">동작 구조 및 특징</h2>
@@ -54,7 +77,7 @@
           <tbody>
             <tr>
               <th scope="row">설치 패키지</th>
-              <td><code>BarHub-Helper.pkg</code> (비재배치 표준 macOS 설치 패키지)</td>
+              <td><code>BarHub-Helper.pkg</code> (비재배치 표준 macOS 설치 패키지 · <code>v0.1.5 build 6</code>)</td>
             </tr>
             <tr>
               <th scope="row">설치 위치</th>
@@ -103,6 +126,43 @@
         </div>
         <p class="caption-note" id="copy-status" aria-live="polite"></p>
       </section>
+
+      <section class="doc-section" id="en-guide" lang="en" aria-labelledby="en-guide-heading">
+        <h2 id="en-guide-heading">English Quick Guide</h2>
+        <p>
+          <strong>BarHub Helper</strong> is an optional, Apple-notarized background companion for the sandboxed Mac App Store <strong>BarHub</strong> app (macOS 14+, Apple Silicon). It unlocks <strong>Menu Bar Drawer / Hidden Items</strong> and <strong>System-Wide Smooth Scrolling</strong> without cluttering <code>/Applications</code>.
+        </p>
+
+        <div class="cta-row" style="margin-top:18px;">
+          <a class="button" href="BarHub-Helper.pkg" download="BarHub-Helper.pkg">
+            Download BarHub-Helper.pkg <span aria-hidden="true">↓</span>
+          </a>
+          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.5 · Apple Notarized Developer ID</span>
+        </div>
+
+        <div class="callout ok">
+          <h3>Package Integrity</h3>
+          <p>Signed with Apple Developer ID (<code>QWZT723953</code>) and notarized &amp; stapled by Apple Notary Service. Runs dormant unless <strong>BarHub.app</strong> is installed and running.</p>
+          <p style="margin-top:8px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>05a78758b375ca4c8d6c5252c2a3143b8e496f44a84daed3fc396e41c6700faf</code></p>
+        </div>
+
+        <div class="step-grid">
+          <article class="step-card">
+            <h3>1. Install BarHub from the Mac App Store</h3>
+            <p>Install and launch <strong>BarHub</strong> (<code>/Applications/BarHub.app</code>) first.</p>
+          </article>
+          <article class="step-card">
+            <h3>2. Run BarHub-Helper.pkg</h3>
+            <p>Open the downloaded installer package. It installs <code>BarHub Core.app</code> cleanly into <code>/Library/Application Support/BarHub</code> and registers the <code>dev.barhub.engine</code> LaunchAgent.</p>
+          </article>
+          <article class="step-card">
+            <h3>3. Grant Accessibility Permission</h3>
+            <p>Enable <strong>BarHub Core</strong> under <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong>. Optionally allow Screen Recording if you use live menu bar icon previews.</p>
+          </article>
+        </div>
+
+        <p style="margin-top:16px;">To uninstall completely at any time, run: <code>sudo "/Library/Application Support/BarHub/uninstall-helper.sh"</code></p>
+      </section>
     </div>
   </main>
 
@@ -116,49 +176,67 @@
 
   <script>
     (function () {
-      const btn = document.getElementById('copy-uninstall-btn');
-      const cmd = document.getElementById('uninstall-cmd');
-      const status = document.getElementById('copy-status');
-      if (!btn || !cmd) return;
+      function bindCopyButton(btnId, cmdId, statusId, successMsg, failMsg) {
+        const btn = document.getElementById(btnId);
+        const cmd = document.getElementById(cmdId);
+        const status = document.getElementById(statusId);
+        if (!btn || !cmd || !status) return;
+        const defaultLabel = btn.textContent;
 
-      btn.addEventListener('click', async () => {
-        const text = cmd.textContent.trim();
-        let copied = false;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          try {
-            await navigator.clipboard.writeText(text);
-            copied = true;
-          } catch (_) {
-            copied = false;
+        btn.addEventListener('click', async () => {
+          const text = cmd.textContent.trim();
+          let copied = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            } catch (_) {
+              copied = false;
+            }
           }
-        }
-        if (!copied) {
-          const area = document.createElement('textarea');
-          area.value = text;
-          area.setAttribute('readonly', '');
-          area.style.position = 'fixed';
-          area.style.opacity = '0';
-          document.body.appendChild(area);
-          area.select();
-          try {
-            copied = document.execCommand('copy');
-          } catch (_) {
-            copied = false;
+          if (!copied) {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try {
+              copied = document.execCommand('copy');
+            } catch (_) {
+              copied = false;
+            }
+            document.body.removeChild(area);
           }
-          document.body.removeChild(area);
-        }
-        if (copied) {
-          btn.dataset.copied = 'true';
-          btn.textContent = '복사됨 ✓';
-          status.textContent = '제거 명령어를 클립보드에 복사했습니다.';
-          setTimeout(() => {
-            btn.dataset.copied = 'false';
-            btn.textContent = '명령어 복사';
-          }, 2500);
-        } else {
-          status.textContent = '자동 복사에 실패했습니다. 위 명령어를 직접 선택해 복사해 주세요.';
-        }
-      });
+          if (copied) {
+            btn.dataset.copied = 'true';
+            btn.textContent = '복사됨 ✓';
+            status.textContent = successMsg;
+            setTimeout(() => {
+              btn.dataset.copied = 'false';
+              btn.textContent = defaultLabel;
+            }, 2500);
+          } else {
+            status.textContent = failMsg;
+          }
+        });
+      }
+
+      bindCopyButton(
+        'copy-sha-btn',
+        'sha-cmd',
+        'sha-status',
+        '해시 확인 명령어를 클립보드에 복사했습니다.',
+        '자동 복사에 실패했습니다. 위 명령어를 직접 선택해 복사해 주세요.'
+      );
+      bindCopyButton(
+        'copy-uninstall-btn',
+        'uninstall-cmd',
+        'copy-status',
+        '제거 명령어를 클립보드에 복사했습니다.',
+        '자동 복사에 실패했습니다. 위 명령어를 직접 선택해 복사해 주세요.'
+      );
     })();
   </script>
 </body>
