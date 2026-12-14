@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>BarHub Helper — 백그라운드 확장 헬퍼 안내 | OVJECT</title>
-  <meta name="description" content="Mac App Store용 BarHub 본체 앱에 창 정렬(Window Snap), 메뉴바 서랍 정리 및 macOS 전체 부드러운 스크롤 기능을 연결하는 공식 공증 백그라운드 헬퍼(v0.1.7) 안내입니다.">
+  <meta name="description" content="Mac App Store용 BarHub 본체 앱에 창 정렬(Window Snap), 메뉴바 서랍 정리 및 macOS 전체 부드러운 스크롤 기능을 연결하는 공식 공증 백그라운드 헬퍼(v0.1.8) 안내입니다.">
   <link rel="canonical" href="https://ovject.com/barhub/helper/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="BarHub Helper — 창 정렬 · 메뉴바 서랍 · macOS 전체 부드러운 스크롤 확장">
-  <meta property="og:description" content="Mac App Store용 BarHub 본체에 창 정렬(Window Snap), 메뉴바 아이콘 정리(서랍/완전 숨김), macOS 전체 앱 부드러운 스크롤을 더하는 공증 완료 보조 헬퍼 패키지(v0.1.7).">
+  <meta property="og:description" content="Mac App Store용 BarHub 본체에 창 정렬(Window Snap), 메뉴바 아이콘 정리(서랍/완전 숨김), macOS 전체 앱 부드러운 스크롤을 더하는 공증 완료 보조 헬퍼 패키지(v0.1.8).">
   <meta property="og:url" content="https://ovject.com/barhub/helper/">
   <meta property="og:image" content="https://ovject.com/barhub/assets/og-barhub.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -47,14 +47,14 @@
           <a class="button" href="BarHub-Helper.pkg" download="BarHub-Helper.pkg">
             BarHub-Helper.pkg 다운로드 <span aria-hidden="true">↓</span>
           </a>
-          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.7 · Apple Silicon · Apple 공증 완료</span>
+          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.8 · Apple Silicon · Apple 공증 완료</span>
         </div>
       </section>
 
       <div class="callout ok">
         <h3>Apple 공증 및 무결성 검증 완료</h3>
         <p><code>BarHub-Helper.pkg</code>는 Apple Developer ID(<code>QWZT723953</code>) 정식 서명과 Apple Notary Service 공증 및 티켓 스테이플링(<code>Notarized Developer ID</code>)이 완료되어 macOS Gatekeeper에서 바로 실행됩니다. 설치 파일은 Mac App Store용 <strong>BarHub</strong> 본체 앱이 실행 중일 때만 동작하며, 종료 시 즉시 완전 대기(Dormant) 상태로 전환됩니다.</p>
-        <p style="margin-top:10px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>1e9ebd561ad5e24598a3f44469fcc8f78b936e31ff59ce1c60bff89c435e1dfd</code></p>
+        <p style="margin-top:10px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>69142a3777fd25aeb1d449cb54d4bc6f64f2f4ca7c3c1b05f8cfe044bdd4f3c3</code></p>
         <div class="code-box">
           <code id="sha-cmd">shasum -a 256 ~/Downloads/BarHub-Helper.pkg</code>
           <button class="copy-btn" type="button" id="copy-sha-btn">해시 검사 복사</button>
@@ -63,11 +63,11 @@
       </div>
 
       <section class="doc-section" aria-labelledby="changelog-heading">
-        <h2 id="changelog-heading">v0.1.7 주요 변경 사항</h2>
+        <h2 id="changelog-heading">v0.1.8 주요 변경 사항</h2>
         <ul>
-          <li><strong>창 정렬 · 드래그 스냅(Window Snap) 추가:</strong> 반복 순환 단축키(1/2 → 2/3 → 1/3 등 23종 슬롯)·화면 가장자리/모서리 드래그 스냅·반투명 프리뷰 오버레이·떼어내기 원래 크기 복원(Drag-off Restore)·멀티 모니터 공유 경계 Dwell 필터·창 사이 여백(0~16px)을 지원합니다.</li>
-          <li><strong>오버레이 · 툴팁 · 패널 고착 방지 하드닝:</strong> 드래그 중 절전·화면 잠금·Space 전환·앱 종료 시 스냅 오버레이 즉시 해제 워치독, 2단 플로팅 바 툴팁 잔류 차단 및 <code>Esc</code> 닫기를 보강했습니다.</li>
-          <li><strong>v0.1.6 누적 안정성 유지:</strong> <code>BarHub.app</code> 실행 중에만 활성화되는 엄격한 본체 실행 연동(Dormant)과 클릭·창 경계 이동 시 스크롤 관성 즉시 중단을 그대로 유지합니다.</li>
+          <li><strong>가장자리 드래그 스냅 인식 · 적용 안정화:</strong> 화면 우측·하단 물리 끝 경계(<code>maxX</code>/<code>maxY</code>) 포함 판정 및 핫존 확장, 빠른 드래그 및 Electron/브라우저 <code>AXPosition</code> 지연 조기 중단 방지, 드롭 직후 위치 덮어쓰기를 피하는 지연 적용·검증 재적용, 깊은 AX 타이틀바 탐색을 반영했습니다.</li>
+          <li><strong>설치 마법사 10개 언어 지원:</strong> macOS <code>.pkg</code> 설치 마법사(환영·완료 안내)가 한국어, 영어, 일본어, 중국어 간체/번체, 독일어, 스페인어, 프랑스어, 태국어, 베트남어를 지원합니다.</li>
+          <li><strong>v0.1.7 누적 기능 유지:</strong> 창 정렬·드래그 스냅 23종 슬롯, 오버레이·플로팅 바 툴팁 고착 방지, <code>BarHub.app</code> 실행 시에만 동작하는 엄격 본체 연동(Dormant), 스크롤 관성/성능 개선을 그대로 유지합니다.</li>
         </ul>
       </section>
 
@@ -77,7 +77,7 @@
           <tbody>
             <tr>
               <th scope="row">설치 패키지</th>
-              <td><code>BarHub-Helper.pkg</code> (비재배치 표준 macOS 설치 패키지 · <code>v0.1.7 build 8</code>)</td>
+              <td><code>BarHub-Helper.pkg</code> (비재배치 표준 macOS 설치 패키지 · <code>v0.1.8 build 9</code>)</td>
             </tr>
             <tr>
               <th scope="row">설치 위치</th>
@@ -137,13 +137,13 @@
           <a class="button" href="BarHub-Helper.pkg" download="BarHub-Helper.pkg">
             Download BarHub-Helper.pkg <span aria-hidden="true">↓</span>
           </a>
-          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.7 · Apple Notarized Developer ID</span>
+          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.8 · Apple Notarized Developer ID</span>
         </div>
 
         <div class="callout ok">
           <h3>Package Integrity</h3>
           <p>Signed with Apple Developer ID (<code>QWZT723953</code>) and notarized &amp; stapled by Apple Notary Service. Stays dormant whenever <strong>BarHub.app</strong> is not actively running, and returns to dormant immediately when you quit <strong>BarHub.app</strong>.</p>
-          <p style="margin-top:8px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>1e9ebd561ad5e24598a3f44469fcc8f78b936e31ff59ce1c60bff89c435e1dfd</code></p>
+          <p style="margin-top:8px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>69142a3777fd25aeb1d449cb54d4bc6f64f2f4ca7c3c1b05f8cfe044bdd4f3c3</code></p>
         </div>
 
         <div class="step-grid">

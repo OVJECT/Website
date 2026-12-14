@@ -1,9 +1,9 @@
 {
-  "version": "0.1.7",
-  "build": 8,
+  "version": "0.1.8",
+  "build": 9,
   "page_url": "https://ovject.com/barhub/helper/",
   "pkg_url": "https://ovject.com/barhub/helper/BarHub-Helper.pkg",
-  "sha256": "1e9ebd561ad5e24598a3f44469fcc8f78b936e31ff59ce1c60bff89c435e1dfd",
+  "sha256": "69142a3777fd25aeb1d449cb54d4bc6f64f2f4ca7c3c1b05f8cfe044bdd4f3c3",
   "min_macos": "14.0",
   "published_at": "2026-12-14"
 }
