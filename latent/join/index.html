@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LATENT — Friend &amp; Game Invite</title>
+  <meta name="description" content="Encrypted messenger and mini-game invite for LATENT. Contact info stays strictly in the URL hash (#) and is never sent to any server.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LATENT">
+  <meta property="og:title" content="LATENT — Friend &amp; Game Invite">
+  <meta property="og:description" content="Open this invite in LATENT to add a friend or play a quick game. Contact info stays in the URL hash (#) and is never sent to servers.">
+  <meta property="og:url" content="https://ovject.com/latent/join/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LATENT — Friend &amp; Game Invite">
+  <meta name="twitter:description" content="Open this invite in LATENT to add a friend or play a quick game. Contact info stays in the URL hash (#) and is never sent to servers.">
+  <meta name="referrer" content="no-referrer">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f2f8;
+      --text: #111318;
+      --muted: #575e6b;
+      --line: #e4e7ef;
+      --accent: #5246dc;
+      --accent-ink: #ffffff;
+      --accent-soft: #efedff;
+      --arena: #0d8045;
+      --arena-soft: #e9f7ef;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --shadow: 0 18px 48px rgba(17, 19, 24, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101115;
+        --surface: #181b21;
+        --surface-soft: #22262f;
+        --text: #f3f4f6;
+        --muted: #a3abb8;
+        --line: #2a2f3a;
+        --accent: #7f74ff;
+        --accent-ink: #0f1014;
+        --accent-soft: #23203d;
+        --arena: #4ade80;
+        --arena-soft: #13291d;
+        --danger: #ff8a80;
+        --danger-soft: #2f1a1a;
+        --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(82, 70, 220, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 85%, rgba(27, 100, 218, 0.12), transparent 46%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "PingFang SC", "PingFang TC", "Noto Sans Thai", "Segoe UI", system-ui, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+    .lang-select {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      max-width: 160px;
+    }
+    .lang-select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--arena-soft);
+      color: var(--arena);
+      margin-bottom: 12px;
+    }
+    .badge[hidden] { display: none; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      overflow-wrap: break-word;
+    }
+    :lang(ko) h1, :lang(ko) p.desc, :lang(ko) .notice {
+      word-break: keep-all;
+    }
+    p.desc {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+      overflow-wrap: break-word;
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-primary[aria-disabled="true"] {
+      opacity: 0.48;
+      pointer-events: none;
+    }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .btn-secondary:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    .stores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .store-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .code-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      word-break: break-all;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .code-box[hidden] { display: none; }
+    .notice {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--accent-soft);
+      color: var(--text);
+      margin: 0;
+      overflow-wrap: break-word;
+    }
+    .notice.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .copy-feedback {
+      min-height: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--arena);
+      margin: -10px 0 12px;
+    }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px 12px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="brand">LATENT</div>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="zh-Hant">繁體中文</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </div>
+
+    <div class="badge" id="gameBadge" hidden></div>
+    <h1 id="headline">LATENT friend invite</h1>
+    <p class="desc" id="subtext">Tap below to open this invite directly in LATENT.</p>
+
+    <a class="btn-primary" id="openAppBtn" href="https://ovject.com/latent/support.html" aria-disabled="true">Open in LATENT app</a>
+    <button type="button" class="btn-secondary" id="copyCodeBtn" disabled>Copy invite code</button>
+    <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+
+    <div class="code-box" id="codePreview" hidden></div>
+
+    <div class="stores">
+      <a class="store-link" href="https://play.google.com/store/apps/details?id=com.ovject.latent" rel="noopener noreferrer">Google Play</a>
+      <a class="store-link" href="https://apps.apple.com/kr/app/id6816252584" rel="noopener noreferrer">App Store</a>
+    </div>
+
+    <p class="notice" id="privacyNotice">Privacy: the contact payload stays strictly in the URL hash (#) and is never sent to any server.</p>
+
+    <footer>
+      <div class="footer-links">
+        <a href="https://ovject.com/latent/" id="privacyLink">Privacy policy</a>
+        <a href="../languages.html" id="languagesLink">Languages</a>
+      </div>
+      <span>© 2026 OVJECT</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SUPPORTED = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es', 'fr', 'de', 'th', 'vi'];
+      const HEX64 = /^[0-9a-fA-F]{64}$/;
+      const V1_ID = /(?:^|;)id=([0-9a-fA-F]{64})(?:;|$)/;
+      const V1_FP = /(?:^|;)fp=([0-9a-fA-F ]+)(?:;|$)/;
+      const CONTROL = /[\u0000-\u001F\u007F]+/g;
+      const WS = /\s+/g;
+
+      const GAME_NAMES = {
+        GOMOKU: {
+          ko: '오목',
+          en: 'Gomoku',
+          ja: '五目並べ',
+          'zh-Hans': '五子棋',
+          'zh-Hant': '五子棋',
+          es: 'Gomoku',
+          fr: 'Gomoku',
+          de: 'Gomoku',
+          th: 'โกโมกุ',
+          vi: 'Cờ caro'
+        },
+        OTHELLO: {
+          ko: '리버시',
+          en: 'Reversi',
+          ja: 'リバーシ',
+          'zh-Hans': '黑白棋',
+          'zh-Hant': '黑白棋',
+          es: 'Reversi',
+          fr: 'Reversi',
+          de: 'Reversi',
+          th: 'รีเวอร์ซี',
+          vi: 'Cờ lật (Reversi)'
+        },
+        ATAXX: {
+          ko: '슬라임 전쟁',
+          en: 'Ataxx',
+          ja: 'アタックス',
+          'zh-Hans': '同化棋',
+          'zh-Hant': '同化棋',
+          es: 'Ataxx',
+          fr: 'Ataxx',
+          de: 'Ataxx',
+          th: 'อะแท็กซ์',
+          vi: 'Ataxx'
+        },
+        CONNECT4: {
+          ko: '사목(Connect 4)',
+          en: 'Connect 4',
+          ja: '四目並べ',
+          'zh-Hans': '四子棋',
+          'zh-Hant': '四子棋',
+          es: 'Conecta 4',
+          fr: 'Puissance 4',
+          de: 'Vier gewinnt',
+          th: 'เรียงสี่',
+          vi: 'Nối 4 (Connect 4)'
+        },
+        TICTACTOE: {
+          ko: '틱택토',
+          en: 'Tic-tac-toe',
+          ja: '三目並べ',
+          'zh-Hans': '井字棋',
+          'zh-Hant': '圈圈叉叉',
+          es: 'Tres en raya',
+          fr: 'Morpion',
+          de: 'Tic-Tac-Toe',
+          th: 'โอเอกซ์',
+          vi: 'Cờ X-O'
+        },
+        DOTSBOXES: {
+          ko: '점선면 땅따먹기',
+          en: 'Dots & Boxes',
+          ja: 'ドット＆ボックス',
+          'zh-Hans': '点格棋',
+          'zh-Hant': '點格棋',
+          es: 'Puntos y cajas',
+          fr: 'Pipopipette',
+          de: 'Käsekästchen',
+          th: 'จุดกับกล่อง',
+          vi: 'Nối chấm thành ô'
+        },
+        BATTLE2048: {
+          ko: '2048 배틀',
+          en: '2048 Battle',
+          ja: '2048バトル',
+          'zh-Hans': '2048对战',
+          'zh-Hant': '2048 對戰',
+          es: 'Batalla 2048',
+          fr: 'Duel 2048',
+          de: '2048-Duell',
+          th: 'ดวล 2048',
+          vi: 'Đấu 2048'
+        },
+        ALKKAGI: {
+          ko: '알까기',
+          en: 'Alkkagi',
+          ja: '碁石はじき',
+          'zh-Hans': '弹棋',
+          'zh-Hant': '彈棋',
+          es: 'Alkkagi',
+          fr: 'Alkkagi',
+          de: 'Alkkagi',
+          th: 'อัลกากี',
+          vi: 'Búng cờ (Alkkagi)'
+        },
+        SOCCER: {
+          ko: '알까기 축구',
+          en: 'Flick Soccer',
+          ja: 'はじきサッカー',
+          'zh-Hans': '弹指足球',
+          'zh-Hant': '彈指足球',
+          es: 'Fútbol a toques',
+          fr: 'Foot pichenette',
+          de: 'Schnipp-Fußball',
+          th: 'ฟุตบอลดีดนิ้ว',
+          vi: 'Bóng đá búng'
+        },
+        CURLING: {
+          ko: '컬링',
+          en: 'Curling',
+          ja: 'カーリング',
+          'zh-Hans': '冰壶',
+          'zh-Hant': '冰壺',
+          es: 'Curling',
+          fr: 'Curling',
+          de: 'Curling',
+          th: 'เคิร์ลลิง',
+          vi: 'Bi đá trên băng'
+        },
+        ORBITDROP: {
+          ko: '오빗 드롭',
+          en: 'Orbit Drop',
+          ja: 'オービットドロップ',
+          'zh-Hans': '星轨坠落',
+          'zh-Hant': '星軌墜落',
+          es: 'Orbit Drop',
+          fr: 'Orbit Drop',
+          de: 'Orbit Drop',
+          th: 'ออร์บิตดรอป',
+          vi: 'Orbit Drop'
+        }
+      };
+
+      const COPY = {
+        ko: {
+          docTitle: 'LATENT — 친구·게임 초대',
+          langLabel: '언어 선택',
+          openApp: 'LATENT 앱으로 바로 열기',
+          copyCode: '초대 코드 복사',
+          copied: '초대 코드를 복사했어요.',
+          copyFail: '코드를 직접 길게 눌러 복사해 주세요.',
+          privacy: '개인정보 보호: 초대 연락처는 URL 해시(#)에만 들어 있어 웹 서버로 전송되지 않습니다.',
+          privacyLink: '개인정보처리방침',
+          languagesLink: '모든 언어',
+          headlineNamed: function (name) { return name + '님의 초대'; },
+          headlineAnon: 'LATENT 친구 초대',
+          subNamed: function (name) { return name + '님을 LATENT에서 친구로 추가할 수 있어요.'; },
+          subAnon: '앱이 설치되어 있다면 아래 버튼으로 바로 친구를 추가할 수 있어요.',
+          subGame: function (game) { return game + ' 한 판 초대도 함께 담겨 있어요.'; },
+          gameBadge: function (game) { return '게임 초대 · ' + game; },
+          invalidTitle: '유효하지 않은 초대 링크',
+          invalidSub: '링크가 잘렸거나 형식이 맞지 않아요. 친구에게 새 초대 링크를 요청해 주세요.',
+          invalidPrivacy: '보안을 위해 서버에 아무 정보도 전송하지 않았습니다.'
+        },
+        en: {
+          docTitle: 'LATENT — Friend & Game Invite',
+          langLabel: 'Language',
+          openApp: 'Open in LATENT app',
+          copyCode: 'Copy invite code',
+          copied: 'Invite code copied.',
+          copyFail: 'Please select and copy the code manually.',
+          privacy: 'Privacy: the contact payload stays strictly in the URL hash (#) and is never sent to any server.',
+          privacyLink: 'Privacy policy',
+          languagesLink: 'All languages',
+          headlineNamed: function (name) { return 'Invite from ' + name; },
+          headlineAnon: 'LATENT friend invite',
+          subNamed: function (name) { return 'Add ' + name + ' as a friend in LATENT.'; },
+          subAnon: 'Tap below to open this invite directly in LATENT.',
+          subGame: function (game) { return 'Includes a challenge for ' + game + '.'; },
+          gameBadge: function (game) { return 'Game invite · ' + game; },
+          invalidTitle: 'Invalid invite link',
+          invalidSub: 'This link is incomplete or malformed. Ask your friend for a fresh invite link.',
+          invalidPrivacy: 'No data was sent to any server.'
+        },
+        ja: {
+          docTitle: 'LATENT — 友だち・ゲーム招待',
+          langLabel: '言語を選択',
+          openApp: 'LATENTアプリで開く',
+          copyCode: '招待コードをコピー',
+          copied: '招待コードをコピーしました。',
+          copyFail: 'コードを選択して手動でコピーしてください。',
+          privacy: 'プライバシー保護：招待の連絡先情報はURLハッシュ（#）内にのみ含まれ、サーバーへ送信されません。',
+          privacyLink: 'プライバシーポリシー',
+          languagesLink: 'すべての言語',
+          headlineNamed: function (name) { return name + 'さんからの招待'; },
+          headlineAnon: 'LATENTの友だち招待',
+          subNamed: function (name) { return name + 'さんをLATENTで友だちに追加できます。'; },
+          subAnon: '下のボタンからLATENTアプリでこの招待を直接開けます。',
+          subGame: function (game) { return game + 'の対戦招待も含まれています。'; },
+          gameBadge: function (game) { return 'ゲーム招待 · ' + game; },
+          invalidTitle: '無効な招待リンク',
+          invalidSub: 'リンクが途中できれているか形式が正しくありません。友だちに新しい招待リンクを送ってもらってください。',
+          invalidPrivacy: 'セキュリティ保護のため、サーバーには一切送信されていません。'
+        },
+        'zh-Hans': {
+          docTitle: 'LATENT — 好友与游戏邀请',
+          langLabel: '选择语言',
+          openApp: '在 LATENT 应用中打开',
+          copyCode: '复制邀请码',
+          copied: '已复制邀请码。',
+          copyFail: '请手动选中并复制邀请码。',
+          privacy: '隐私保护：邀请联系信息仅保留在 URL 哈希（#）中，不会发送到任何服务器。',
+          privacyLink: '隐私政策',
+          languagesLink: '所有语言',
+          headlineNamed: function (name) { return name + ' 的邀请'; },
+          headlineAnon: 'LATENT 好友邀请',
+          subNamed: function (name) { return '可在 LATENT 中将 ' + name + ' 添加为好友。'; },
+          subAnon: '点击下方按钮，在 LATENT 中直接打开此邀请。',
+          subGame: function (game) { return '同时包含一局「' + game + '」对战邀请。'; },
+          gameBadge: function (game) { return '游戏邀请 · ' + game; },
+          invalidTitle: '无效的邀请链接',
+          invalidSub: '此链接不完整或格式有误，请向好友重新获取邀请链接。',
+          invalidPrivacy: '为保障安全，未向任何服务器发送数据。'
+        },
+        'zh-Hant': {
+          docTitle: 'LATENT — 好友與遊戲邀請',
+          langLabel: '選擇語言',
+          openApp: '在 LATENT 應用程式中開啟',
+          copyCode: '複製邀請碼',
+          copied: '已複製邀請碼。',
+          copyFail: '請手動選取並複製邀請碼。',
+          privacy: '隱私保護：邀請聯絡資訊僅保留在 URL 雜湊（#）中，不會傳送至任何伺服器。',
+          privacyLink: '隱私權政策',
+          languagesLink: '所有語言',
+          headlineNamed: function (name) { return name + ' 的邀請'; },
+          headlineAnon: 'LATENT 好友邀請',
+          subNamed: function (name) { return '可在 LATENT 中將 ' + name + ' 加入為好友。'; },
+          subAnon: '點選下方按鈕，即可在 LATENT 中直接開啟此邀請。',
+          subGame: function (game) { return '同時包含一局「' + game + '」對戰邀請。'; },
+          gameBadge: function (game) { return '遊戲邀請 · ' + game; },
+          invalidTitle: '無效的邀請連結',
+          invalidSub: '此連結不完整或格式有誤，請向好友重新取得邀請連結。',
+          invalidPrivacy: '為保護安全，未向任何伺服器傳送資料。'
+        },
+        es: {
+          docTitle: 'LATENT — Invitación de amigo y juego',
+          langLabel: 'Idioma',
+          openApp: 'Abrir en la app LATENT',
+          copyCode: 'Copiar código de invitación',
+          copied: 'Código de invitación copiado.',
+          copyFail: 'Selecciona y copia el código manualmente.',
+          privacy: 'Privacidad: los datos de contacto permanecen únicamente en el fragmento de la URL (#) y nunca se envían a ningún servidor.',
+          privacyLink: 'Política de privacidad',
+          languagesLink: 'Todos los idiomas',
+          headlineNamed: function (name) { return 'Invitación de ' + name; },
+          headlineAnon: 'Invitación de amigo en LATENT',
+          subNamed: function (name) { return 'Añade a ' + name + ' como amigo en LATENT.'; },
+          subAnon: 'Pulsa abajo para abrir esta invitación directamente en LATENT.',
+          subGame: function (game) { return 'Incluye un reto de ' + game + '.'; },
+          gameBadge: function (game) { return 'Invitación de juego · ' + game; },
+          invalidTitle: 'Enlace de invitación no válido',
+          invalidSub: 'Este enlace está incompleto o tiene un formato incorrecto. Pide a tu amigo un enlace nuevo.',
+          invalidPrivacy: 'No se envió ningún dato a ningún servidor.'
+        },
+        fr: {
+          docTitle: 'LATENT — Invitation d’ami et de jeu',
+          langLabel: 'Langue',
+          openApp: 'Ouvrir dans l’application LATENT',
+          copyCode: 'Copier le code d’invitation',
+          copied: 'Code d’invitation copié.',
+          copyFail: 'Sélectionnez et copiez le code manuellement.',
+          privacy: 'Confidentialité : les informations de contact restent strictement dans le fragment d’URL (#) et ne sont jamais envoyées à un serveur.',
+          privacyLink: 'Politique de confidentialité',
+          languagesLink: 'Toutes les langues',
+          headlineNamed: function (name) { return 'Invitation de ' + name; },
+          headlineAnon: 'Invitation d’ami LATENT',
+          subNamed: function (name) { return 'Ajoutez ' + name + ' comme ami sur LATENT.'; },
+          subAnon: 'Appuyez ci-dessous pour ouvrir cette invitation directement dans LATENT.',
+          subGame: function (game) { return 'Inclut un défi pour ' + game + '.'; },
+          gameBadge: function (game) { return 'Invitation de jeu · ' + game; },
+          invalidTitle: 'Lien d’invitation invalide',
+          invalidSub: 'Ce lien est incomplet ou mal formé. Demandez un nouveau lien à votre ami.',
+          invalidPrivacy: 'Aucune donnée n’a été envoyée à un serveur.'
+        },
+        de: {
+          docTitle: 'LATENT — Freundes- & Spieleinladung',
+          langLabel: 'Sprache',
+          openApp: 'In der LATENT-App öffnen',
+          copyCode: 'Einladungscode kopieren',
+          copied: 'Einladungscode kopiert.',
+          copyFail: 'Bitte markiere und kopiere den Code manuell.',
+          privacy: 'Datenschutz: Die Kontaktdaten bleiben ausschließlich im URL-Fragment (#) und werden niemals an einen Server gesendet.',
+          privacyLink: 'Datenschutzerklärung',
+          languagesLink: 'Alle Sprachen',
+          headlineNamed: function (name) { return 'Einladung von ' + name; },
+          headlineAnon: 'LATENT-Freundeseinladung',
+          subNamed: function (name) { return 'Füge ' + name + ' in LATENT als Freund hinzu.'; },
+          subAnon: 'Tippe unten, um diese Einladung direkt in LATENT zu öffnen.',
+          subGame: function (game) { return 'Enthält eine Herausforderung für ' + game + '.'; },
+          gameBadge: function (game) { return 'Spieleinladung · ' + game; },
+          invalidTitle: 'Ungültiger Einladungslink',
+          invalidSub: 'Dieser Link ist unvollständig oder beschädigt. Bitte deinen Freund um einen neuen Link.',
+          invalidPrivacy: 'Es wurden keine Daten an einen Server gesendet.'
+        },
+        th: {
+          docTitle: 'LATENT — คำเชิญเพื่อนและเกม',
+          langLabel: 'เลือกภาษา',
+          openApp: 'เปิดในแอป LATENT',
+          copyCode: 'คัดลอกรหัสคำเชิญ',
+          copied: 'คัดลอกรหัสคำเชิญแล้ว',
+          copyFail: 'โปรดเลือกและคัดลอกรหัสด้วยตนเอง',
+          privacy: 'ความเป็นส่วนตัว: ข้อมูลติดต่ออยู่ในแฮชของ URL (#) เท่านั้น และจะไม่ถูกส่งไปยังเซิร์ฟเวอร์ใด ๆ',
+          privacyLink: 'นโยบายความเป็นส่วนตัว',
+          languagesLink: 'ทุกภาษา',
+          headlineNamed: function (name) { return 'คำเชิญจาก ' + name; },
+          headlineAnon: 'คำเชิญเพื่อน LATENT',
+          subNamed: function (name) { return 'เพิ่ม ' + name + ' เป็นเพื่อนใน LATENT ได้เลย'; },
+          subAnon: 'แตะด้านล่างเพื่อเปิดคำเชิญนี้ในแอป LATENT โดยตรง',
+          subGame: function (game) { return 'มาพร้อมคำท้าดวลเกม ' + game + ' ด้วย'; },
+          gameBadge: function (game) { return 'คำเชิญเกม · ' + game; },
+          invalidTitle: 'ลิงก์คำเชิญไม่ถูกต้อง',
+          invalidSub: 'ลิงก์นี้ไม่สมบูรณ์หรือรูปแบบไม่ถูกต้อง โปรดขอให้เพื่อนส่งลิงก์คำเชิญใหม่อีกครั้ง',
+          invalidPrivacy: 'ไม่มีการส่งข้อมูลใด ๆ ไปยังเซิร์ฟเวอร์'
+        },
+        vi: {
+          docTitle: 'LATENT — Lời mời kết bạn & chơi game',
+          langLabel: 'Ngôn ngữ',
+          openApp: 'Mở trong ứng dụng LATENT',
+          copyCode: 'Sao chép mã mời',
+          copied: 'Đã sao chép mã mời.',
+          copyFail: 'Vui lòng chọn và sao chép mã thủ công.',
+          privacy: 'Quyền riêng tư: thông tin liên hệ chỉ nằm trong phần băm URL (#) và không bao giờ được gửi tới bất kỳ máy chủ nào.',
+          privacyLink: 'Chính sách quyền riêng tư',
+          languagesLink: 'Tất cả ngôn ngữ',
+          headlineNamed: function (name) { return 'Lời mời từ ' + name; },
+          headlineAnon: 'Lời mời kết bạn LATENT',
+          subNamed: function (name) { return 'Thêm ' + name + ' làm bạn bè trong LATENT.'; },
+          subAnon: 'Nhấn bên dưới để mở trực tiếp lời mời này trong LATENT.',
+          subGame: function (game) { return 'Bao gồm lời mời đấu ' + game + '.'; },
+          gameBadge: function (game) { return 'Lời mời chơi game · ' + game; },
+          invalidTitle: 'Liên kết mời không hợp lệ',
+          invalidSub: 'Liên kết này bị thiếu hoặc sai định dạng. Hãy nhờ bạn của bạn gửi lại liên kết mới.',
+          invalidPrivacy: 'Không có dữ liệu nào được gửi tới máy chủ.'
+        }
+      };
+
+      function matchLang(tag) {
+        if (!tag || typeof tag !== 'string') return null;
+        const norm = tag.trim().toLowerCase().replace(/_/g, '-');
+        if (!norm) return null;
+        if (norm === 'zh' || norm.indexOf('zh-') === 0) {
+          if (
+            norm === 'zh-tw' ||
+            norm === 'zh-hk' ||
+            norm === 'zh-mo' ||
+            norm.indexOf('zh-tw-') === 0 ||
+            norm.indexOf('zh-hk-') === 0 ||
+            norm.indexOf('zh-mo-') === 0 ||
+            norm.indexOf('-hant') >= 0
+          ) {
+            return 'zh-Hant';
+          }
+          return 'zh-Hans';
+        }
+        const base = norm.split('-')[0];
+        return SUPPORTED.indexOf(base) >= 0 ? base : null;
+      }
+
+      function detectLang() {
+        try {
+          const queryLang = new URLSearchParams(window.location.search).get('lang');
+          const matchedQuery = matchLang(queryLang);
+          if (matchedQuery) return matchedQuery;
+        } catch (err) {
+          // Ignore malformed query string
+        }
+        const candidates =
+          Array.isArray(navigator.languages) && navigator.languages.length > 0
+            ? navigator.languages
+            : [navigator.language || 'en'];
+        for (let i = 0; i < candidates.length; i++) {
+          const matched = matchLang(candidates[i]);
+          if (matched) return matched;
+        }
+        return 'en';
+      }
+
+      function sanitizeContact(raw) {
+        if (!raw || typeof raw !== 'string') return null;
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed.length > 512) return null;
+        if (trimmed.indexOf('\n') >= 0 || trimmed.indexOf('\r') >= 0) return null;
+        if (trimmed.indexOf('bitchat:seed:') === 0) return null;
+        if (HEX64.test(trimmed)) return trimmed.toLowerCase();
+        if (trimmed.indexOf('bitchat:v1:') !== 0) return null;
+        const body = trimmed.slice('bitchat:v1:'.length);
+        if (!V1_ID.test(body)) return null;
+        const parts = body.split(';');
+        for (let i = 0; i < parts.length; i++) {
+          if (parts[i].indexOf('fp=') === 0) {
+            const m = V1_FP.exec(body);
+            if (!m) return null;
+            const fp = m[1].replace(/\s+/g, '');
+            if (!fp || fp.length > 64) return null;
+          }
+        }
+        return trimmed;
+      }
+
+      function sanitizeName(raw) {
+        if (!raw || typeof raw !== 'string') return null;
+        const cleaned = raw.replace(CONTROL, '').replace(WS, ' ').trim();
+        if (!cleaned) return null;
+        return Array.from(cleaned).slice(0, 40).join('').trim() || null;
+      }
+
+      function sanitizeGame(raw) {
+        if (!raw || typeof raw !== 'string') return null;
+        const upper = raw.trim().toUpperCase();
+        return Object.prototype.hasOwnProperty.call(GAME_NAMES, upper) ? upper : null;
+      }
+
+      function parseHash() {
+        const hash = window.location.hash || '';
+        if (!hash || hash.length < 2 || window.location.href.length > 2048) return null;
+        const params = new URLSearchParams(hash.slice(1));
+        const allC = params.getAll('c');
+        if (allC.length !== 1) return null;
+        const contact = sanitizeContact(allC[0]);
+        if (!contact) return null;
+        return {
+          contact: contact,
+          gameId: sanitizeGame(params.get('g')),
+          name: sanitizeName(params.get('n'))
+        };
+      }
+
+      let lang = detectLang();
+      const parsed = parseHash();
+
+      const els = {
+        langSelect: document.getElementById('langSelect'),
+        badge: document.getElementById('gameBadge'),
+        headline: document.getElementById('headline'),
+        subtext: document.getElementById('subtext'),
+        openApp: document.getElementById('openAppBtn'),
+        copyBtn: document.getElementById('copyCodeBtn'),
+        copyFeedback: document.getElementById('copyFeedback'),
+        codePreview: document.getElementById('codePreview'),
+        privacyNotice: document.getElementById('privacyNotice'),
+        privacyLink: document.getElementById('privacyLink'),
+        languagesLink: document.getElementById('languagesLink')
+      };
+
+      function buildAppScheme(data) {
+        const parts = ['c=' + encodeURIComponent(data.contact)];
+        if (data.gameId) parts.push('g=' + encodeURIComponent(data.gameId));
+        if (data.name) parts.push('n=' + encodeURIComponent(data.name));
+        return 'latent://join?' + parts.join('&');
+      }
+
+      function render() {
+        const t = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+        document.title = t.docTitle;
+        els.langSelect.value = lang;
+        els.langSelect.setAttribute('aria-label', t.langLabel);
+        els.openApp.textContent = t.openApp;
+        els.copyBtn.textContent = t.copyCode;
+        els.privacyLink.textContent = t.privacyLink;
+        els.languagesLink.textContent = t.languagesLink;
+
+        if (!parsed) {
+          els.badge.hidden = true;
+          els.codePreview.hidden = true;
+          els.headline.textContent = t.invalidTitle;
+          els.subtext.textContent = t.invalidSub;
+          els.privacyNotice.textContent = t.invalidPrivacy;
+          els.privacyNotice.classList.add('error');
+          els.openApp.setAttribute('aria-disabled', 'true');
+          els.openApp.setAttribute('href', '#');
+          els.copyBtn.disabled = true;
+          return;
+        }
+
+        els.privacyNotice.classList.remove('error');
+        els.privacyNotice.textContent = t.privacy;
+        els.headline.textContent = parsed.name ? t.headlineNamed(parsed.name) : t.headlineAnon;
+
+        let sub = parsed.name ? t.subNamed(parsed.name) : t.subAnon;
+        if (parsed.gameId) {
+          const gameEntry = GAME_NAMES[parsed.gameId];
+          const gameLabel = gameEntry[lang] || gameEntry.en;
+          els.badge.textContent = t.gameBadge(gameLabel);
+          els.badge.hidden = false;
+          sub = sub + ' ' + t.subGame(gameLabel);
+        } else {
+          els.badge.hidden = true;
+        }
+        els.subtext.textContent = sub;
+
+        els.openApp.setAttribute('href', buildAppScheme(parsed));
+        els.openApp.setAttribute('aria-disabled', 'false');
+        els.copyBtn.disabled = false;
+        els.codePreview.textContent = parsed.contact;
+        els.codePreview.hidden = false;
+      }
+
+      els.langSelect.addEventListener('change', function () {
+        const next = matchLang(els.langSelect.value);
+        if (!next) return;
+        lang = next;
+        els.copyFeedback.textContent = '';
+        render();
+      });
+
+      els.copyBtn.addEventListener('click', function () {
+        if (!parsed) return;
+        const t = COPY[lang] || COPY.en;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(parsed.contact).then(function () {
+            els.copyFeedback.textContent = t.copied;
+          }).catch(function () {
+            els.copyFeedback.textContent = t.copyFail;
+          });
+        } else {
+          els.copyFeedback.textContent = t.copyFail;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
