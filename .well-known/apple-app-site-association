@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "QWZT723953.com.ovject.latent",
+        "paths": [
+          "/latent/join",
+          "/latent/join/*"
+        ],
+        "appIDs": [
+          "QWZT723953.com.ovject.latent"
+        ],
+        "components": [
+          {
+            "/": "/latent/join",
+            "comment": "LATENT invite join landing"
+          },
+          {
+            "/": "/latent/join/*",
+            "comment": "LATENT invite join subpaths"
+          }
+        ]
+      }
+    ]
+  }
+}

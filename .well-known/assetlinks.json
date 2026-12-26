@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ovject.latent",
+      "sha256_cert_fingerprints": [
+        "9A:F2:06:99:0E:7F:1F:6D:42:25:24:BF:F5:C1:BE:CE:1F:47:71:80:7D:08:FF:E7:96:1A:36:19:9B:F7:A1:97",
+        "7B:F0:9A:DC:3E:6E:0F:4A:86:52:22:F9:E9:48:6A:82:5A:49:85:C0:D6:3C:92:44:BE:A0:32:71:D4:6E:88:A5",
+        "4F:1B:21:D4:84:B6:F3:90:8B:BE:51:A8:97:1B:B4:D6:3C:A2:21:C9:E7:11:32:4C:01:A0:35:49:17:31:F3:A2",
+        "E4:13:C6:EB:29:B2:06:FF:6E:4E:86:22:25:31:D0:FA:85:69:2F:16:AB:FD:A6:CF:08:32:13:4E:62:68:5C:5D"
+      ]
+    }
+  }
+]
