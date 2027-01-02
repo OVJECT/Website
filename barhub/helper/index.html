@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>BarHub Helper — 백그라운드 확장 헬퍼 안내 | OVJECT</title>
-  <meta name="description" content="Mac App Store용 BarHub 본체 앱에 창 정렬(Window Snap), 메뉴바 서랍 정리 및 macOS 전체 부드러운 스크롤 기능을 연결하는 공식 공증 백그라운드 헬퍼(v0.1.15) 안내입니다.">
+  <meta name="description" content="Mac App Store용 BarHub 본체 앱에 창 정렬(Window Snap), 메뉴바 서랍 정리 및 macOS 전체 부드러운 스크롤 기능을 연결하는 공식 공증 백그라운드 헬퍼(v0.1.16) 안내입니다.">
   <link rel="canonical" href="https://ovject.com/barhub/helper/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="BarHub Helper — 창 정렬 · 메뉴바 서랍 · macOS 전체 부드러운 스크롤 확장">
-  <meta property="og:description" content="Mac App Store용 BarHub 본체에 창 정렬(Window Snap), 메뉴바 아이콘 정리(서랍/완전 숨김), macOS 전체 앱 부드러운 스크롤을 더하는 공증 완료 보조 헬퍼 패키지(v0.1.15).">
+  <meta property="og:description" content="Mac App Store용 BarHub 본체에 창 정렬(Window Snap), 메뉴바 아이콘 정리(서랍/완전 숨김), macOS 전체 앱 부드러운 스크롤을 더하는 공증 완료 보조 헬퍼 패키지(v0.1.16).">
   <meta property="og:url" content="https://ovject.com/barhub/helper/">
   <meta property="og:image" content="https://ovject.com/barhub/assets/og-barhub.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -47,14 +47,14 @@
           <a class="button" href="BarHub-Helper.pkg" download="BarHub-Helper.pkg">
             BarHub-Helper.pkg 다운로드 <span aria-hidden="true">↓</span>
           </a>
-          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.15 · Apple Silicon · Apple 공증 완료</span>
+          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.16 · Apple Silicon · Apple 공증 완료</span>
         </div>
       </section>
 
       <div class="callout ok">
         <h3>Apple 공증 및 무결성 검증 완료</h3>
         <p><code>BarHub-Helper.pkg</code>는 Apple Developer ID(<code>QWZT723953</code>) 정식 서명과 Apple Notary Service 공증 및 티켓 스테이플링(<code>Notarized Developer ID</code>)이 완료되어 macOS Gatekeeper에서 바로 실행됩니다. 설치 파일은 Mac App Store용 <strong>BarHub</strong> 본체 앱이 실행 중일 때만 동작하며, 종료 시 즉시 완전 대기(Dormant) 상태로 전환됩니다.</p>
-        <p style="margin-top:10px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>19788b9afa37a2b7268ec3d3c5bdbec276fcc4b60b74dcd9d7db045d7bdf031d</code></p>
+        <p style="margin-top:10px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>a4077d146144b59e15c57823be4ca6fc75ea460fa16f9a04ede244a55aded7a3</code></p>
         <div class="code-box">
           <code id="sha-cmd">shasum -a 256 ~/Downloads/BarHub-Helper.pkg</code>
           <button class="copy-btn" type="button" id="copy-sha-btn">해시 검사 복사</button>
@@ -63,13 +63,11 @@
       </div>
 
       <section class="doc-section" aria-labelledby="changelog-heading">
-        <h2 id="changelog-heading">v0.1.15 주요 변경 사항</h2>
+        <h2 id="changelog-heading">v0.1.16 주요 변경 사항</h2>
         <ul>
-          <li><strong>보안 및 권한 경계 강화:</strong> 정식 서명된 Core에서 개발용 환경변수가 무시되도록 잠그고, <code>barhub-agent</code> 접속에도 강화 실행 환경(Hardened Runtime)과 되묻기(nonce) 검증 및 원자적 파일명 교체를 적용했습니다. 제거 스크립트(<code>uninstall-helper.sh</code>)의 심볼릭 링크 보호도 강화했습니다.</li>
-          <li><strong>안정성 및 이벤트 탭 개선:</strong> 파일 검색 서버 종료 시 비정상 종료 위험(<code>SIGPIPE</code>)을 없애고, 부드러운 스크롤과 ⌘Q 종료 방지 이벤트 탭의 스레드 안전성을 높여 장시간 사용 시 끊김과 레이스를 줄였습니다.</li>
-          <li><strong>멀티모니터·자판·메뉴바 수정:</strong> 주 모니터 아래 배치된 보조 디스플레이의 메뉴바 토글 오동작, Dvorak 등 비-QWERTY 자판에서의 <code>⌃⌥V</code> 붙여넣기 오입력, 비밀번호 입력칸 보호 및 브라우저 탭 ⌘+클릭 오탐을 고쳤습니다.</li>
-          <li><strong>로컬 에이전트·MCP 및 파일 검색 개선:</strong> <code>barhub-mcp</code> JSON-RPC 2.0 규격 준수, CLI 옵션 파싱·타임아웃 정리, 대용량(64 MiB) 및 CP949 파일 내용 검색 정확도를 높였습니다.</li>
-          <li><strong>기존 기능 유지:</strong> <code>v0.1.14</code>의 파일 찾기 접속 제한·자동 복구·설정 보호와 <code>v0.1.13</code>의 스크롤 입력 장치 감지, <code>⌃⌥V</code> 서식 제거 붙여넣기, 모니터만 끄기, 10개 언어 설치 마법사를 그대로 포함합니다.</li>
+          <li><strong>외장 모니터 없이 MacBook 덮개 닫힘 잠자기 끄기:</strong> MacBook에서 외장 모니터를 연결하지 않고 덮개를 닫아도 잠들지 않도록 제어하는 초경량 온디맨드 권한 헬퍼(<code>dev.barhub.sleepd</code>)를 추가했습니다. BarHub 깨어있기(Keep Awake) 세션과 연동되어 타이머 만료·배터리 보호·전원 분리·앱 종료·예기치 않은 종료/재부팅 시 자동으로 정상 잠자기를 복구합니다.</li>
+          <li><strong>제로 유휴 점유 &amp; 서명 검증:</strong> <code>dev.barhub.sleepd</code>는 미사용 시 프로세스가 상주하지 않으며, 동일 팀 서명 및 Hardened Runtime이 확인된 <code>BarHub Core</code>의 nonce 인증 요청만 수락합니다. 제거 스크립트(<code>uninstall-helper.sh</code>) 실행 시 잠자기 설정을 복구하고 함께 정리합니다.</li>
+          <li><strong>기존 기능 유지:</strong> <code>v0.1.15</code>의 보안 경계·이벤트 탭 안정성·멀티모니터·자판·MCP 개선과 <code>v0.1.14</code>·<code>v0.1.13</code>의 전체 기능을 그대로 포함합니다.</li>
         </ul>
       </section>
 
@@ -79,7 +77,7 @@
           <tbody>
             <tr>
               <th scope="row">설치 패키지</th>
-              <td><code>BarHub-Helper.pkg</code> (비재배치 표준 macOS 설치 패키지 · <code>v0.1.15 build 16</code>)</td>
+              <td><code>BarHub-Helper.pkg</code> (비재배치 표준 macOS 설치 패키지 · <code>v0.1.16 build 17</code>)</td>
             </tr>
             <tr>
               <th scope="row">설치 위치</th>
@@ -139,13 +137,13 @@
           <a class="button" href="BarHub-Helper.pkg" download="BarHub-Helper.pkg">
             Download BarHub-Helper.pkg <span aria-hidden="true">↓</span>
           </a>
-          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.15 · Apple Notarized Developer ID</span>
+          <span class="status-badge"><span class="status-dot ok" aria-hidden="true"></span> v0.1.16 · Apple Notarized Developer ID</span>
         </div>
 
         <div class="callout ok">
           <h3>Package Integrity</h3>
           <p>Signed with Apple Developer ID (<code>QWZT723953</code>) and notarized &amp; stapled by Apple Notary Service. Stays dormant whenever <strong>BarHub.app</strong> is not actively running, and returns to dormant immediately when you quit <strong>BarHub.app</strong>.</p>
-          <p style="margin-top:8px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>19788b9afa37a2b7268ec3d3c5bdbec276fcc4b60b74dcd9d7db045d7bdf031d</code></p>
+          <p style="margin-top:8px;font:12.5px/1.6 JetBrains,monospace;color:#9ca5b4;word-break:break-all;">SHA-256: <code>a4077d146144b59e15c57823be4ca6fc75ea460fa16f9a04ede244a55aded7a3</code></p>
         </div>
 
         <div class="step-grid">
